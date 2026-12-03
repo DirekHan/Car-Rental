@@ -1,0 +1,408 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #fff;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.5)),
+    url("bg_home.png") center / cover no-repeat;
+  background-attachment: fixed;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 8%;
+}
+
+.logo img {
+  height: 55px;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(255, 51, 60, 0.7));
+}
+
+/* links or navbar links */
+.page-links {
+  display: flex;
+  gap: 40px;
+}
+
+.page-links a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+
+/* red underline that slides in on hover */
+.page-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: #e0001a;
+  transition: width 0.3s ease;
+}
+
+.page-links a:hover::after,
+.page-links a.active::after {
+  width: 100%;
+}
+
+/* QUOTE */
+.quote {
+  padding: 60px 8%;
+}
+
+.quote-text {
+  width: 100%;
+  max-width: 650px;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* hero text hover: slight zoom */
+.quote-text:hover {
+  transform: scale(1.03);
+}
+
+.quote-sub {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 20px 0 30px;
+  max-width: 540px;
+}
+
+/* make the hero taller so the photo shows first */
+.quote {
+  min-height: 75vh;
+}
+
+/* ---------- MOST RENTED (HOME) ---------- */
+.fav {
+  background: #f3f3f5;
+  color: #111;
+  padding: 80px 8%;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.fav-eyebrow {
+  margin: 0;
+  color: #c4001a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.fav-title {
+  margin: 10px 0 12px;
+  font-family: "Kanit", "Segoe UI", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fav-intro {
+  margin: 0 0 40px;
+  font-style: italic;
+  color: #444;
+}
+
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.fav-card {
+  background: #fff;
+  border: 1px solid #e5e5e8;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* card hover: lifts up */
+.fav-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* photo area (striped placeholder) */
+.fav-photo {
+  position: relative;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #8a0f1f;
+  background: repeating-linear-gradient(
+    135deg,
+    #f9e3e6 0 18px,
+    #f3d3d8 18px 36px
+  );
+}
+
+.fav-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e0001a;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fav-body {
+  padding: 24px;
+}
+
+.fav-name {
+  margin: 0 0 14px;
+  font-family: "Kanit", "Segoe UI", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.fav-tags {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fav-tags li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fbe9ec;
+  color: #7a0f1d;
+  font-size: 0.85rem;
+}
+
+.fav-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fav-price {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.fav-btn {
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #e0001a;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+/* button hover: lifts with a red glow */
+.fav-btn:hover {
+  background: #ff1f38;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(224, 0, 26, 0.45);
+}
+
+/* ---------- RIGS PAGE ---------- */
+
+/* black and white look, only on the rigs page */
+.rigs-page {
+  background: #f3f3f5;
+  color: #111;
+}
+
+.rigs-page .navbar {
+  background: #0a0a0c;
+}
+
+.rigs {
+  padding: 60px 8% 80px;
+}
+
+.rigs-eyebrow {
+  margin: 0;
+  color: #c4001a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.rigs-title {
+  margin: 10px 0 14px;
+  font-family: "Kanit", "Segoe UI", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rigs-intro {
+  margin: 0 0 40px;
+  font-style: italic;
+  color: #444;
+}
+
+/* white panel */
+.rigs-panel {
+  background: #fff;
+  border-radius: 32px;
+  padding: 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+.rigs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.rigs-card {
+  display: block;
+  padding: 32px 24px;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  border: 1px solid #e5e5e8;
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* card hover: lifts up with a red glow */
+.rigs-card:hover {
+  transform: translateY(-8px);
+  border-color: #e0001a;
+  box-shadow: 0 12px 28px rgba(224, 0, 26, 0.25);
+}
+
+.rigs-name {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.rigs-tagline {
+  margin: 0;
+  font-style: italic;
+  color: #555;
+}
+
+/* ---------- YOUR DESTINATION (HOME) ---------- */
+.dest {
+  background: #0a0a0c;
+  color: #fff;
+  padding: 80px 8%;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.dest-eyebrow {
+  margin: 0;
+  color: #ff333c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.dest-title {
+  margin: 10px 0 12px;
+  font-family: "Kanit", "Segoe UI", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.dest-intro {
+  margin: 0 0 40px;
+  font-style: italic;
+  color: #d0d0d4;
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.dest-card {
+  display: flex;
+  flex-direction: column;
+  padding: 36px 32px;
+  border: 1px solid #2a2a2e;
+  border-radius: 28px;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* card hover: lifts up with a red glow */
+.dest-card:hover {
+  transform: translateY(-8px);
+  border-color: #e0001a;
+  box-shadow: 0 12px 28px rgba(224, 0, 26, 0.35);
+}
+
+.dest-name {
+  margin: 0 0 14px;
+  font-family: "Kanit", "Segoe UI", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.dest-text {
+  margin: 0 0 24px;
+  line-height: 1.6;
+  color: #d0d0d4;
+}
+
+.dest-link {
+  margin-top: auto;
+  color: #ff333c;
+  font-weight: 700;
+  transition: letter-spacing 0.3s ease;
+}
+
+.dest-card:hover .dest-link {
+  letter-spacing: 0.05em;
+}
